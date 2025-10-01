@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match the Terms - Ben's Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .main {
+            flex: 1;
+        }
+
+        .game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .terms, .definitions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .term, .definition {
+            padding: 15px;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .term {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .term:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .term.dragging {
+            opacity: 0.5;
+        }
+
+        .definition {
+            background-color: #f0f0f0;
+            border: 2px dashed #ccc;
+            color: #333;
+        }
+
+        .definition.hovered {
+            background-color: #e3f2fd;
+            border-color: #2196F3;
+        }
+
+        .tracking-panel {
+            width: 250px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tracking-panel h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .tracking-panel p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .tracking-panel span {
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        #scrambleButton {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #scrambleButton:hover {
+            background-color: #1976D2;
+        }
+
+        #uploadCSV {
+            padding: 8px;
+            border: 2px solid #2196F3;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 30px;
+            color: #4CAF50;
+        }
+
+        @media (max-width: 1024px) {
+            .flex-container {
+                flex-direction: column;
+            }
+
+            .tracking-panel {
+                width: 100%;
+            }
+
+            .game {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Match the Physical Properties</h1>
+
+        <div class="flex-container">
+            <div class="main">
+                <div class="game">
+                    <div class="terms" id="termsContainer">
+                        <div class="term" data-match="term0" draggable="true">Mass</div>
+                        <div class="term" data-match="term1" draggable="true">Volume</div>
+                        <div class="term" data-match="term2" draggable="true">Density</div>
+                        <div class="term" data-match="term3" draggable="true">Temperature</div>
+                        <div class="term" data-match="term4" draggable="true">Pressure</div>
+                        <div class="term" data-match="term5" draggable="true">Boiling Point</div>
+                        <div class="term" data-match="term6" draggable="true">Melting Point</div>
+                        <div class="term" data-match="term7" draggable="true">Viscosity</div>
+                        <div class="term" data-match="term8" draggable="true">Conductivity</div>
+                        <div class="term" data-match="term9" draggable="true">Elasticity</div>
+                        <div class="term" data-match="term10" draggable="true">Hardness</div>
+                        <div class="term" data-match="term11" draggable="true">Solubility</div>
+                        <div class="term" data-match="term12" draggable="true">Buoyancy</div>
+                        <div class="term" data-match="term13" draggable="true">Friction</div>
+                        <div class="term" data-match="term14" draggable="true">Magnetism</div>
+                        <div class="term" data-match="term15" draggable="true">Transparency</div>
+                        <div class="term" data-match="term16" draggable="true">Malleability</div>
+                        <div class="term" data-match="term17" draggable="true">Ductility</div>
+                    </div>
+                    <div class="definitions" id="definitionsContainer">
+                        <div class="definition" data-value="term0">The amount of matter in an object, measured in grams or kilograms.</div>
+                        <div class="definition" data-value="term1">The amount of space an object takes up, measured in cubic units.</div>
+                        <div class="definition" data-value="term2">How much mass is packed into a certain volume (mass ÷ volume).</div>
+                        <div class="definition" data-value="term3">A measure of how hot or cold something is.</div>
+                        <div class="definition" data-value="term4">The amount of force pushing on a surface or object.</div>
+                        <div class="definition" data-value="term5">The temperature at which a liquid turns into a gas.</div>
+                        <div class="definition" data-value="term6">The temperature at which a solid turns into a liquid.</div>
+                        <div class="definition" data-value="term7">How thick or sticky a liquid is; its resistance to flowing.</div>
+                        <div class="definition" data-value="term8">How well a material allows heat or electricity to pass through it.</div>
+                        <div class="definition" data-value="term9">The ability of a material to stretch and return to its original shape.</div>
+                        <div class="definition" data-value="term10">How resistant a material is to being scratched or dented.</div>
+                        <div class="definition" data-value="term11">How well a substance can dissolve in a liquid.</div>
+                        <div class="definition" data-value="term12">The ability of an object to float in a liquid or gas.</div>
+                        <div class="definition" data-value="term13">The force that resists motion when two surfaces rub together.</div>
+                        <div class="definition" data-value="term14">The ability of a material to attract or repel certain metals.</div>
+                        <div class="definition" data-value="term15">How much light can pass through a material.</div>
+                        <div class="definition" data-value="term16">The ability of a material to be hammered or pressed into different shapes.</div>
+                        <div class="definition" data-value="term17">The ability of a material to be stretched into a wire without breaking.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tracking-panel">
+                <h2>Tracking</h2>
+                <p style="color: red; font-weight: bold;">Incorrect Matches: <span id="incorrectCount">0</span></p>
+                <p>Elapsed Time: <span id="elapsedTime">0</span> seconds</p>
+                <p>Best Time: <span id="bestTime">--</span> seconds</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="scrambleButton">Scramble Definitions</button>
+            <input type="file" id="uploadCSV" accept=".csv">
+        </div>
+
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const termsContainer = document.getElementById('termsContainer');
+            const definitionsContainer = document.getElementById('definitionsContainer');
+            const feedback = document.getElementById('feedback');
+            const scrambleButton = document.getElementById('scrambleButton');
+            const uploadCSV = document.getElementById('uploadCSV');
+            const incorrectCountEl = document.getElementById('incorrectCount');
+            const elapsedTimeEl = document.getElementById('elapsedTime');
+            const bestTimeEl = document.getElementById('bestTime');
+
+            let draggedTerm = null;
+            let incorrectCount = 0;
+            let startTime = 0;
+            let elapsedTimeInterval;
+            let bestTime = null;
+
+            function updateTracking() {
+                incorrectCountEl.textContent = incorrectCount;
+            }
+
+            function startTimer() {
+                startTime = Date.now();
+                clearInterval(elapsedTimeInterval);
+                elapsedTimeInterval = setInterval(() => {
+                    const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                    elapsedTimeEl.textContent = elapsedSeconds;
+                }, 1000);
+            }
+
+            function stopTimer() {
+                clearInterval(elapsedTimeInterval);
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                if (!bestTime || elapsedSeconds < bestTime) {
+                    bestTime = elapsedSeconds;
+                    bestTimeEl.textContent = bestTime;
+                }
+            }
+
+            function addDragListeners() {
+                const terms = document.querySelectorAll('.term');
+                const definitions = document.querySelectorAll('.definition');
+
+                terms.forEach(term => {
+                    term.addEventListener('dragstart', (e) => {
+                        draggedTerm = term;
+                        e.dataTransfer.setData('text/plain', term.dataset.match);
+                        term.classList.add('dragging');
+                    });
+
+                    term.addEventListener('dragend', () => {
+                        term.classList.remove('dragging');
+                    });
+                });
+
+                definitions.forEach(definition => {
+                    definition.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        definition.classList.add('hovered');
+                    });
+
+                    definition.addEventListener('dragleave', () => {
+                        definition.classList.remove('hovered');
+                    });
+
+                    definition.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        const matchValue = e.dataTransfer.getData('text/plain');
+                        const defValue = definition.getAttribute('data-value');
+
+                        if (matchValue === defValue) {
+                            feedback.textContent = 'Great job!';
+                            feedback.style.color = '#4CAF50';
+                            definition.style.visibility = 'hidden';
+                            draggedTerm.style.visibility = 'hidden';
+                            checkCompletion();
+                        } else {
+                            feedback.textContent = 'Not quite. Try again!';
+                            feedback.style.color = '#f44336';
+                            incorrectCount++;
+                            updateTracking();
+                        }
+
+                        definition.classList.remove('hovered');
+                        draggedTerm = null;
+                    });
+                });
+            }
+
+            function checkCompletion() {
+                const visibleDefinitions = document.querySelectorAll('.definition:not([style*="visibility: hidden"])');
+                if (visibleDefinitions.length === 0) {
+                    stopTimer();
+                    feedback.textContent = '🎉 Congratulations! You matched all terms!';
+                    feedback.style.color = '#4CAF50';
+                }
+            }
+
+            scrambleButton.addEventListener('click', () => {
+                const allTerms = document.querySelectorAll('.term');
+                const allDefinitions = document.querySelectorAll('.definition');
+
+                allTerms.forEach(term => term.style.visibility = 'visible');
+                allDefinitions.forEach(def => def.style.visibility = 'visible');
+
+                const definitions = Array.from(definitionsContainer.children);
+                const shuffledDefinitions = shuffleArray(definitions);
+                definitionsContainer.innerHTML = '';
+                shuffledDefinitions.forEach(def => definitionsContainer.appendChild(def));
+
+                incorrectCount = 0;
+                updateTracking();
+                feedback.textContent = '';
+
+                addDragListeners();
+                startTimer();
+            });
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            uploadCSV.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const csvData = event.target.result;
+                        parseCSV(csvData);
+                    };
+                    reader.readAsText(file);
+                }
+            });
+
+            function parseCSV(csvData) {
+                const lines = csvData.split('\n').filter(line => line.trim());
+                termsContainer.innerHTML = '';
+                definitionsContainer.innerHTML = '';
+
+                lines.forEach((line, index) => {
+                    const [term, definition] = line.split(',').map(item => item.trim());
+
+                    if (term && definition) {
+                        const termDiv = document.createElement('div');
+                        termDiv.className = 'term';
+                        termDiv.draggable = true;
+                        termDiv.dataset.match = `term${index}`;
+                        termDiv.textContent = term;
+                        termsContainer.appendChild(termDiv);
+
+                        const defDiv = document.createElement('div');
+                        defDiv.className = 'definition';
+                        defDiv.dataset.value = `term${index}`;
+                        defDiv.textContent = definition;
+                        definitionsContainer.appendChild(defDiv);
+                    }
+                });
+
+                addDragListeners();
+
+                const definitions = Array.from(definitionsContainer.children);
+                const shuffledDefinitions = shuffleArray(definitions);
+                definitionsContainer.innerHTML = '';
+                shuffledDefinitions.forEach(def => definitionsContainer.appendChild(def));
+
+                incorrectCount = 0;
+                updateTracking();
+                feedback.textContent = 'New terms loaded!';
+                addDragListeners();
+                startTimer();
+            }
+
+            addDragListeners();
+        });
+    </script>
+</body>
+</html>

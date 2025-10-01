@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match the Terms - Ben's Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Match the Terms with Descriptions</h1>
+
+        <!-- Flex container for main game area and right-side tracking panel -->
+        <div class="flex-container">
+            <!-- Main game area -->
+            <div class="main">
+                <div class="game">
+                    <div class="terms" id="termsContainer">
+                        <!-- Terms will be generated from JavaScript -->
+                        <div class="term" data-match="term0" draggable="true">Covenant</div>
+                        <div class="term" data-match="term1" draggable="true">Anagogical</div>
+                        <div class="term" data-match="term2" draggable="true">Typology</div>
+                        <div class="term" data-match="term3" draggable="true">Moral</div>
+                        <div class="term" data-match="term4" draggable="true">Canon</div>
+                        <div class="term" data-match="term5" draggable="true">Ruah</div>
+                        <div class="term" data-match="term6" draggable="true">Foreshadow</div>
+                        <div class="term" data-match="term7" draggable="true">Allegorical</div>
+                        <div class="term" data-match="term8" draggable="true">Mediator</div>
+                        <div class="term" data-match="term9" draggable="true">Inspiration</div>
+                        <div class="term" data-match="term10" draggable="true">Testament</div>
+                        <div class="term" data-match="term11" draggable="true">Type</div>
+                        <div class="term" data-match="term12" draggable="true">Salvation History</div>
+                        <div class="term" data-match="term13" draggable="true">Apology</div>
+                        <div class="term" data-match="term14" draggable="true">Sign</div>
+                        <div class="term" data-match="term15" draggable="true">Prophecy</div>
+                        <div class="term" data-match="term16" draggable="true">Epistle</div>
+                    </div>
+                    <div class="definitions" id="definitionsContainer">
+                        <!-- Definitions will be generated from JavaScript -->
+                        <div class="definition" data-value="term0">A sacred promise or agreement between God and humans.</div>
+                        <div class="definition" data-value="term1">A way of interpreting the Bible that points to Heaven or the afterlife.</div>
+                        <div class="definition" data-value="term2">The study of how people, events, or things in the Old Testament point to Jesus or events in the New Testament.</div>
+                        <div class="definition" data-value="term3">A lesson or teaching about what is right and wrong.</div>
+                        <div class="definition" data-value="term4">The official list of books in the Bible that the Church accepts as inspired by God.</div>
+                        <div class="definition" data-value="term5">A Hebrew word meaning 'breath' or 'spirit,' often referring to God's Spirit.</div>
+                        <div class="definition" data-value="term6">To hint at or predict something that will happen later.</div>
+                        <div class="definition" data-value="term7">A way of interpreting Scripture where events or people symbolize something deeper, like Jesus or the Church.</div>
+                        <div class="definition" data-value="term8">Someone who brings two sides together; Jesus is the mediator between God and humans.</div>
+                        <div class="definition" data-value="term9">God guiding the human authors of the Bible to write His truth.</div>
+                        <div class="definition" data-value="term10">A sacred agreement or a part of the Bible, such as the Old and New Testaments.</div>
+                        <div class="definition" data-value="term11">A person, event, or thing in the Old Testament that points to something greater in the New Testament.</div>
+                        <div class="definition" data-value="term12">The story of how God has worked to save humanity throughout time.</div>
+                        <div class="definition" data-value="term13">A reasoned explanation or defense of faith and beliefs.</div>
+                        <div class="definition" data-value="term14">Something that points to a greater reality, often showing God's presence or work.</div>
+                        <div class="definition" data-value="term15">A message from God given to people, often through a prophet.</div>
+                        <div class="definition" data-value="term16">A letter in the New Testament written to teach or encourage the early Christians.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right-side panel for tracking -->
+            <div class="tracking-panel">
+                <h2>Tracking</h2>
+                <p style="color: red; font-weight: bold;">Incorrect Matches: <span id="incorrectCount">0</span></p>
+                <p>Elapsed Time: <span id="elapsedTime">0</span> seconds</p>
+                <p>Best Time: <span id="bestTime">--</span> seconds</p>
+            </div>
+        </div>
+
+        <!-- Control panel -->
+        <div class="controls">
+            <button id="scrambleButton">Scramble Definitions</button>
+            <input type="file" id="uploadCSV" accept=".csv">
+        </div>
+
+        <div id="feedback"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
